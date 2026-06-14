@@ -518,7 +518,10 @@ fn parse_suffixed_expr(p: &mut LuaParser) -> ParseResult {
 
     loop {
         match p.current_token() {
-            LuaTokenKind::TkDot | LuaTokenKind::TkColon | LuaTokenKind::TkLeftBracket => {
+            LuaTokenKind::TkDot
+            | LuaTokenKind::TkColon
+            | LuaTokenKind::TkLeftBracket
+            | LuaTokenKind::TkSafeNav => {
                 let m = cm.precede(p, LuaSyntaxKind::IndexExpr);
                 if let Err(err) = parse_index_struct(p) {
                     m.complete(p);
@@ -579,6 +582,9 @@ fn parse_name_or_special_function(p: &mut LuaParser) -> ParseResult {
 }
 
 fn parse_index_struct(p: &mut LuaParser) -> Result<(), ParseFailReason> {
+    if p.current_token() == LuaTokenKind::TkSafeNav {
+        p.bump();
+    }
     let index_op_range = p.current_token_range();
     match p.current_token() {
         LuaTokenKind::TkLeftBracket => {

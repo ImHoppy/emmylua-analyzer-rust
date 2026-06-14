@@ -20,6 +20,7 @@ pub enum LuaNonStdSymbol {
     Exclamation,       // "!"
     NotEqual,          // "!="
     Continue,          // "continue"
+    SafeNavigation,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

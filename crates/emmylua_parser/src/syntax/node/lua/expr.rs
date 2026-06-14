@@ -288,6 +288,13 @@ impl LuaIndexExpr {
         self.token()
     }
 
+    pub fn is_safe_nav(&self) -> bool {
+        self.syntax
+            .children_with_tokens()
+            .filter_map(|c| c.into_token())
+            .any(|t| t.kind() == LuaTokenKind::TkSafeNav.into())
+    }
+
     pub fn get_index_key(&self) -> Option<LuaIndexKey> {
         let mut meet_left_bracket = false;
         for child in self.syntax.children_with_tokens() {

@@ -416,6 +416,44 @@ mod tests {
     }
 
     #[test]
+    fn test_parse_safe_navigation() {
+        use crate::{LuaNonStdSymbol, LuaNonStdSymbolSet, kind::LuaLanguageLevel};
+        use std::collections::HashMap;
+
+        let lua_code = r#"
+            local a = data[d]?.duration
+            local b = items[1]?.items
+            local c = ctx?.hasPermission
+            local d = foo?[bar]
+            return a, b, c, d
+        "#;
+
+        let mut symbols = LuaNonStdSymbolSet::new();
+        symbols.add(LuaNonStdSymbol::SafeNavigation);
+        let config = ParserConfig::new(
+            LuaLanguageLevel::Lua54,
+            None,
+            HashMap::new(),
+            symbols,
+            false,
+        );
+
+        let tree = LuaParser::parse(lua_code, config);
+        let errors = tree.get_errors();
+        assert!(
+            errors.is_empty(),
+            "expected no syntax errors with safe navigation enabled, got: {:#?}",
+            errors
+        );
+
+        let tree_default = LuaParser::parse(lua_code, ParserConfig::default());
+        assert!(
+            tree_default.has_syntax_errors(),
+            "expected syntax errors when safe navigation is disabled"
+        );
+    }
+
+    #[test]
     fn test_parse_comment() {
         let lua_code = r#"
             -- comment

@@ -117,6 +117,8 @@ pub enum EmmyrcNonStdSymbol {
     NotEqual, // "!="
     #[serde(rename = "continue")]
     Continue, // "continue"
+    #[serde(rename = "?.")]
+    SafeNavigation,
 }
 
 impl From<EmmyrcNonStdSymbol> for LuaNonStdSymbol {
@@ -141,6 +143,7 @@ impl From<EmmyrcNonStdSymbol> for LuaNonStdSymbol {
             EmmyrcNonStdSymbol::Exclamation => LuaNonStdSymbol::Exclamation,
             EmmyrcNonStdSymbol::NotEqual => LuaNonStdSymbol::NotEqual,
             EmmyrcNonStdSymbol::Continue => LuaNonStdSymbol::Continue,
+            EmmyrcNonStdSymbol::SafeNavigation => LuaNonStdSymbol::SafeNavigation,
         }
     }
 }

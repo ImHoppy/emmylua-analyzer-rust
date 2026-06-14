@@ -457,6 +457,15 @@ impl<'a> LuaLexer<'a> {
                 self.reader.bump();
                 LuaTokenKind::TkAt
             }
+            '?' => {
+                self.reader.bump();
+                if self.support_non_std_symbol(LuaNonStdSymbol::SafeNavigation)
+                    && matches!(self.reader.current_char(), '.' | '[')
+                {
+                    return LuaTokenKind::TkSafeNav;
+                }
+                LuaTokenKind::TkUnknown
+            }
             _ if self.reader.is_eof() => LuaTokenKind::TkEof,
             ch if is_name_start(ch) => {
                 self.reader.bump();

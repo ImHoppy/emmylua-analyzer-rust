@@ -72,6 +72,8 @@ pub enum LuaTokenKind {
     TkShiftLeftAssign,   // <<=
     TkShiftRightAssign,  // >>=
 
+    TkSafeNav,
+
     TkLeftBracket,  // [
     TkRightBracket, // ]
     TkLeftParen,    // (
@@ -235,6 +237,7 @@ impl LuaTokenKind {
             LuaTokenKind::TkAmpAssign => "&=",
             LuaTokenKind::TkShiftLeftAssign => "<<=",
             LuaTokenKind::TkShiftRightAssign => ">>=",
+            LuaTokenKind::TkSafeNav => "?",
             LuaTokenKind::TkLeftBracket => "[",
             LuaTokenKind::TkRightBracket => "]",
             LuaTokenKind::TkLeftParen => "(",
