@@ -1,6 +1,35 @@
 #[cfg(test)]
 mod test {
     use crate::{DiagnosticCode, VirtualWorkspace};
+    use crate::config::EmmyrcNonStdSymbol;
+
+    #[test]
+    fn test_safe_navigation_suppresses_need_check_nil() {
+        let mut ws = VirtualWorkspace::new();
+        let mut emmyrc = ws.get_emmyrc();
+        emmyrc
+            .runtime
+            .nonstandard_symbol
+            .push(EmmyrcNonStdSymbol::SafeNavigation);
+        ws.update_emmyrc(emmyrc);
+
+        assert!(ws.has_no_diagnostic(
+            DiagnosticCode::NeedCheckNil,
+            r#"
+        local a --- @type table?
+        local _ = a?.field
+        local _ = a?["field"]
+        "#
+        ));
+
+        assert!(!ws.has_no_diagnostic(
+            DiagnosticCode::NeedCheckNil,
+            r#"
+        local b --- @type table?
+        local _ = b.field
+        "#
+        ));
+    }
 
     #[test]
     fn test_issue_245() {
